@@ -1,38 +1,38 @@
 {
   "schemaVersion": 1,
   "package": "swift-ai-cohere",
-  "version": "1.3.2",
-  "releaseID": "weekly-upstream-20261129",
+  "version": "1.4.0",
+  "releaseID": "weekly-upstream-20261206",
   "source": {
-    "commit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
-    "baseCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+    "commit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+    "baseCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
     "workingTree": false,
-    "inputsSHA256": "7b87daacc31cbe46864627971576e9bbc663756ee41617776d89e8f269e36151"
+    "inputsSHA256": "88a3578f186faee06c0e0a35568011f2f5dc3dace80922669b8772a51934a37a"
   },
   "dependencies": [
     {
       "package": "swift-ai-core",
-      "from": "1.6.0"
+      "from": "1.9.0"
     }
   ],
   "changes": [
     {
-      "id": "weekly-upstream-20261129",
-      "notes": "Refresh the native request identity. Published runtime bundle differences are limited to the version stamp and package metadata. Declarations and exact test snapshots are unchanged. Reviewed npm @ai-sdk/cohere 4.0.86 to 4.0.88. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
-      "compatibility": "Source-compatible request identity refresh."
+      "id": "weekly-upstream-20261206",
+      "notes": "Expose the published model capability lookup and align the native npm request identity. Upstream evidence reviewed against @ai-sdk/cohere 4.0.91.",
+      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.6.0 to 1.9.0."
     }
   ],
   "canonicalDirectory": "Packages/swift-ai-cohere",
   "upstream": [
     {
       "name": "@ai-sdk/cohere",
-      "reviewedVersion": "4.0.88",
+      "reviewedVersion": "4.0.91",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.cohere`, `CohereLanguageModel`, `CohereEmbeddingModel`, `CohereRerankingModel`, `CohereMistralVoyageTests.swift`; 2026-11-29 delta: Docs/Archive/WeeklyUpstreamAudit20261129.json",
+      "evidence": "`AIProviders.cohere`, `CohereLanguageModel`, `CohereEmbeddingModel`, `CohereRerankingModel`, `CohereMistralVoyageTests.swift`; 2026-12-06 delta: Docs/Archive/WeeklyUpstreamAudit20261206.json",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-jbPyrfQ58BZBX7VxQX2TveUlSdhORp6W1H452pqWXAO5IjHH5uDeq+l7CKALoxV+Vm43LkG9tOsCqJUWiR/gDA==",
-      "sourceRef": "npm:@ai-sdk/cohere@4.0.88",
-      "testRef": "0411a13df36b20bf6c67c82c1056e99d0e48257b",
+      "archiveIntegrity": "sha512-9LWyN5u4IWtRvKui+KuE3pnmTuk03ydOpAOnnCFthxewRY0gzE+i4oB4/zyU4RTKB2JQ8p2QDKubSeOB+aTeJw==",
+      "sourceRef": "npm:@ai-sdk/cohere@4.0.91",
+      "testRef": "e09573d2b8cf418dc03fe5f2a70ee4278ab2a864",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "EmbeddingModelV4",
@@ -40,7 +40,7 @@
         "ProviderV4",
         "RerankingModelV4"
       ],
-      "contractReview": "2026-11-29 examined published source, wire and declaration changes against the exact release test files. See Docs/Archive/WeeklyUpstreamAudit20261129.json for translated cases, unchanged coverage and limits."
+      "contractReview": "Reviewed the published archive and the matching-release behavior delta. The referenced audit records current translations and retained historical coverage limits."
     }
   ],
   "note": "Independent port. Imported test refs and contract review gaps retain their original status; export is not new upstream parity proof.",
@@ -59,7 +59,7 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-cohere/Porting/map.json",
-      "sha256": "7e6a1bd4c64a134886fceb250f0ca39bf4d12f7617df9a18895e104082ac03f5"
+      "sha256": "dde8357bcf73eacd04a2a4662c8f392911c4968daf95263a0e944e47323cb68b"
     },
     {
       "canonicalPath": "Packages/swift-ai-cohere/README.md",
@@ -75,7 +75,11 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-cohere/Sources/SwiftAICohere/CohereProvider.swift",
-      "sha256": "7230c6e96cfcef07af0a18d018a7ab2aef62ee88a50f02293a80e2e8d7bc1350"
+      "sha256": "dc243f662dc496a63121bf3ff0b9c37eb470ed65f0b2754e24577b0ffdc337a9"
+    },
+    {
+      "canonicalPath": "Packages/swift-ai-cohere/Sources/SwiftAICohere/PublishedModelCapabilities.swift",
+      "sha256": "6f29feec81266ee658a78f7a6b616edfe3f57a97311b9cc2a24d4edcb76928be"
     },
     {
       "canonicalPath": "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/CohereProviderOptionSchemaTests.swift",
@@ -87,7 +91,7 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/CohereTests.swift",
-      "sha256": "8c85d09e807ead52d343458a98e66cd6f0b20a54e3aed10a1c7dc7ce4b662d0b"
+      "sha256": "a5f00fe6f9767ad07583efeb1f440b132d2456bc7c4756bbe7cddc9dfc80282c"
     },
     {
       "canonicalPath": "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/CohereUpstreamParityTests.swift",

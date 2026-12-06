@@ -23,7 +23,8 @@
     "sources": [
       "Packages/swift-ai-cohere/Sources/SwiftAICohere/CohereEmbeddingRerankingModels.swift",
       "Packages/swift-ai-cohere/Sources/SwiftAICohere/CohereLanguageModel.swift",
-      "Packages/swift-ai-cohere/Sources/SwiftAICohere/CohereProvider.swift"
+      "Packages/swift-ai-cohere/Sources/SwiftAICohere/CohereProvider.swift",
+      "Packages/swift-ai-cohere/Sources/SwiftAICohere/PublishedModelCapabilities.swift"
     ],
     "tests": [
       "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/CohereProviderOptionSchemaTests.swift",
