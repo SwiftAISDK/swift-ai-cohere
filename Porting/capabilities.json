@@ -10,7 +10,8 @@
     "capabilities": [
       "language",
       "embedding",
-      "reranking"
+      "reranking",
+      "transcription"
     ],
     "files": false,
     "skills": false,
@@ -20,6 +21,6 @@
         "description": "API key, sent as a bearer token. Required unless `apiKey` or `apiKeyProvider` is set in settings."
       }
     ],
-    "notes": "Command chat models with reasoning, document grounding and citations, plus Embed models (float, integer and binary vectors) and Rerank models, through Cohere's v2 API."
+    "notes": "Command chat with reasoning, citations and billed units, text and image embeddings, Rerank 5 relevant spans and batch transcription with optional word timings."
   }
 ]

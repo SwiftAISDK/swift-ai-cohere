@@ -44,6 +44,7 @@ public final class CohereLanguageModel: LanguageModel, @unchecked Sendable {
             usage: cohereTokenUsage(from: raw),
             toolCalls: toolCalls,
             sources: cohereSources(from: raw["message"]?["citations"]),
+            providerMetadata: cohereChatMetadata(usage: raw["usage"], logprobs: raw["logprobs"]),
             rawValue: raw,
             warnings: prepared.warnings,
             responseMetadata: cohereResponseMetadata(from: raw, response: response.response, modelID: modelID)
@@ -71,6 +72,7 @@ public final class CohereLanguageModel: LanguageModel, @unchecked Sendable {
                     continuation.yield(.responseMetadata(cohereResponseMetadata(response: responseHead, modelID: modelID)))
                     var finishReason: String? = "interrupted"
                     var usage: TokenUsage?
+                    var logprobs: [JSONValue] = []
                     var pendingToolCall: CoherePendingToolCall?
                     var citationIndex = 0
                     var activeTextIDs: Set<String> = []
@@ -104,6 +106,7 @@ public final class CohereLanguageModel: LanguageModel, @unchecked Sendable {
                                 }
                             }
                         case "content-delta":
+                            if let entry = raw["logprobs"], entry != .null { logprobs.append(entry) }
                             let id = String(raw["index"]?.intValue ?? 0)
                             if let text = raw["delta"]?["message"]?["content"]?["text"]?.stringValue {
                                 if activeTextIDs.insert(id).inserted {
@@ -192,7 +195,7 @@ public final class CohereLanguageModel: LanguageModel, @unchecked Sendable {
                     continuation.yield(.finishMetadata(
                         reason: finishReason,
                         usage: usage,
-                        providerMetadata: [:]
+                        providerMetadata: cohereChatMetadata(usage: usage?.rawValue, logprobs: logprobs.isEmpty ? nil : .array(logprobs))
                     ))
                     continuation.finish()
                 } catch {
@@ -238,7 +241,12 @@ public final class CohereLanguageModel: LanguageModel, @unchecked Sendable {
             }
         }
         for (key, value) in options where !["thinking", "responseFormat", "toolChoice"].contains(key) {
-            body[key] = value
+            switch key {
+            case "safetyMode": body["safety_mode"] = value
+            case "citationOptions": body["citation_options"] = value
+            case "strictTools": body["strict_tools"] = value
+            default: body[key] = value
+            }
         }
         // Upstream order: tool warnings, prompt warnings, then reasoning warnings.
         var warnings = preparedTools.warnings
@@ -288,7 +296,7 @@ func cohereProviderOptions(from extraBody: [String: JSONValue]) -> [String: JSON
     return output
 }
 
-let cohereLanguageProviderOptionKeys: Set<String> = ["thinking"]
+let cohereLanguageProviderOptionKeys: Set<String> = ["thinking", "safetyMode", "citationOptions", "strictTools", "logprobs", "priority"]
 
 func cohereResolvedResponseFormat(request: LanguageModelRequest, options: inout [String: JSONValue]) -> JSONValue? {
     if let responseFormat = request.responseFormat {
@@ -627,7 +635,10 @@ func cohereUsageIsValid(_ usage: JSONValue?) -> Bool {
         guard let nested = object[key], nested != .null else { continue }
         guard let nestedObject = nested.objectValue,
               isNumberOrNull(nestedObject["input_tokens"]),
-              isNumberOrNull(nestedObject["output_tokens"]) else { return false }
+              isNumberOrNull(nestedObject["output_tokens"]),
+              isNumberOrNull(nestedObject["reasoning_tokens"]),
+              isNumberOrNull(nestedObject["search_units"]),
+              isNumberOrNull(nestedObject["classifications"]) else { return false }
     }
     return isNumberOrNull(object["cached_tokens"])
 }
@@ -645,7 +656,8 @@ func cohereTokenUsage(from raw: JSONValue) -> TokenUsage? {
         },
         inputTokensNoCache: inputTokens.map { $0 - (cachedTokens ?? 0) },
         inputTokensCacheRead: cachedTokens,
-        outputTextTokens: tokens?["output_tokens"]?.intValue,
+        outputTextTokens: tokens?["output_tokens"]?.intValue.map { max(0, $0 - (tokens?["reasoning_tokens"]?.intValue ?? 0)) },
+        outputReasoningTokens: tokens?["reasoning_tokens"]?.intValue,
         rawValue: usage
     )
 }
@@ -663,4 +675,16 @@ func cohereResponseMetadata(from raw: JSONValue? = nil, response: AIHTTPResponse
 private func cohereSerializeToolCallArguments(_ input: String) -> String {
     if (try? decodeJSONBody(Data(input.utf8))) != nil { return input }
     return canonicalJSONText(.string(input)) ?? input
+}
+
+func cohereChatMetadata(usage: JSONValue?, logprobs: JSONValue?) -> [String: JSONValue] {
+    var billed: [String: JSONValue] = [:]
+    for (wire, key) in [("input_tokens", "inputTokens"), ("output_tokens", "outputTokens"),
+                        ("search_units", "searchUnits"), ("classifications", "classifications")] {
+        if let value = usage?["billed_units"]?[wire], value != .null { billed[key] = value }
+    }
+    var metadata: [String: JSONValue] = [:]
+    if !billed.isEmpty { metadata["billedUnits"] = .object(billed) }
+    if let logprobs, logprobs != .null { metadata["logprobs"] = logprobs }
+    return metadata.isEmpty ? [:] : ["cohere": .object(metadata)]
 }

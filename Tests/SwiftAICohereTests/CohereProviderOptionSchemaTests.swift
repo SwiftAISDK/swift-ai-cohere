@@ -21,7 +21,8 @@ import Testing
                     "tokenBudget": 256,
                     "extra": "drop-me"
                 ],
-                "safetyMode": "drop-me"
+                "unknownOption": "drop-me",
+                "safetyMode": "STRICT"
             ]
         ],
         extraBody: [
@@ -37,6 +38,12 @@ import Testing
     let body = try decodeJSONBody(try #require((await transport.requests()).first?.body))
     #expect(body["cohere"] == nil)
     #expect(body["safetyMode"] == nil)
+    #expect(body["unknownOption"] == nil)
+    #expect(body["safety_mode"] == "STRICT")
+    await #expect(throws: AIError.invalidArgument(argument: "providerOptions.cohere.safetyMode", message: "Invalid Cohere safetyMode.")) {
+        _ = try await model.generate(.init(messages: [.user("Hi")], providerOptions: ["cohere": ["safetyMode": "drop-me"]]))
+    }
+    #expect(await transport.requests().count == 1)
     #expect(body["thinking"]?["type"]?.stringValue == "disabled")
     #expect(body["thinking"]?["token_budget"]?.intValue == 256)
     #expect(body["thinking"]?["extra"] == nil)
@@ -70,7 +77,7 @@ import Testing
     await #expect(throws: AIError.invalidArgument(argument: "providerOptions.cohere.inputType", message: "Cohere inputType cannot be null.")) {
         _ = try await model.embed(EmbeddingRequest(values: ["hello"], providerOptions: ["cohere": ["inputType": .null]]))
     }
-    await #expect(throws: AIError.invalidArgument(argument: "providerOptions.cohere.inputType", message: "Cohere inputType must be one of search_document, search_query, classification, clustering.")) {
+    await #expect(throws: AIError.invalidArgument(argument: "providerOptions.cohere.inputType", message: "Cohere inputType must be one of search_document, search_query, classification, clustering, image.")) {
         _ = try await model.embed(EmbeddingRequest(values: ["hello"], providerOptions: ["cohere": ["inputType": "query"]]))
     }
     await #expect(throws: AIError.invalidArgument(argument: "providerOptions.cohere.truncate", message: "Cohere truncate must be one of NONE, START, END.")) {

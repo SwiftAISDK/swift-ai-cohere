@@ -65,7 +65,7 @@ import SwiftAI
     let body = try decodeJSONBody(try #require(request.body))
     #expect(body["stream"] == true)
     #expect(body["k"]?.intValue == 5)
-    #expect(body["priority"] == nil)
+    #expect(body["priority"] == 1)
 }
 @Test func cohereLanguageStreamsToolCallEvents() async throws {
     let transport = RecordingTransport(response: sseResponse(#"""

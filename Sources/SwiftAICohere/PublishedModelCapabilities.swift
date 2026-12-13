@@ -5,7 +5,7 @@ public func cohereModelCapabilities(_ modelID: String) -> AIModelCapabilityDescr
     publishedModelCatalog.description(for: modelID)
 }
 
-// Source: @ai-sdk/cohere@4.0.91 published model capability lookup.
+// Source: @ai-sdk/cohere@4.0.97 published model capability lookup.
 private let publishedModelCatalog = try! AIModelCapabilityCatalog(
     provider: "cohere",
     groupsJSON: #"""
@@ -21,7 +21,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
               "objectGeneration": false,
               "reasoning": {
                 "maxBudget": 32768,
-                "support": "unknown"
+                "support": false
               },
               "sampling": {
                 "logprobs": false,
@@ -35,18 +35,167 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
             },
             "operation": "language",
             "providerOptions": {
+              "citationOptions": {
+                "description": "How citations are generated for documents.",
+                "support": false
+              },
+              "logprobs": {
+                "description": "Return the log probabilities of the generated tokens.",
+                "support": false
+              },
+              "priority": {
+                "description": "Request processing priority.",
+                "support": true
+              },
+              "safetyMode": {
+                "description": "Safety instruction that is inserted into the prompt.",
+                "support": false
+              },
+              "strictTools": {
+                "description": "Force tool calls to follow the tool definitions strictly.",
+                "support": false
+              },
               "thinking": {
                 "description": "Enable or disable reasoning and set its token budget.",
-                "support": "unknown"
+                "support": false
               }
             }
           }
         },
         "modelIDs": [
-          "command",
-          "command-light",
-          "command-light-nightly",
-          "command-nightly"
+          "c4ai-aya-expanse-32b"
+        ]
+      },
+      {
+        "endpoints": {
+          "chat": {
+            "capabilities": {
+              "inputs": {
+                "audio": false,
+                "image": true
+              },
+              "objectGeneration": false,
+              "reasoning": {
+                "maxBudget": 32768,
+                "support": false
+              },
+              "sampling": {
+                "logprobs": true,
+                "temperature": "unknown",
+                "topP": "unknown"
+              },
+              "tools": {
+                "streaming": false,
+                "usage": false
+              }
+            },
+            "operation": "language",
+            "providerOptions": {
+              "citationOptions": {
+                "description": "How citations are generated for documents.",
+                "support": true
+              },
+              "logprobs": {
+                "description": "Return the log probabilities of the generated tokens.",
+                "support": true
+              },
+              "priority": {
+                "description": "Request processing priority.",
+                "support": true
+              },
+              "safetyMode": {
+                "description": "Safety instruction that is inserted into the prompt.",
+                "support": false
+              },
+              "strictTools": {
+                "description": "Force tool calls to follow the tool definitions strictly.",
+                "support": false
+              },
+              "thinking": {
+                "description": "Enable or disable reasoning and set its token budget.",
+                "support": false
+              }
+            }
+          }
+        },
+        "modelIDs": [
+          "c4ai-aya-vision-32b"
+        ]
+      },
+      {
+        "endpoints": {
+          "transcription": {
+            "capabilities": {
+              "cleanTranscripts": false,
+              "duration": false,
+              "language": false,
+              "languageDetection": false,
+              "segments": false,
+              "streaming": false,
+              "transcription": true,
+              "wordTimestamps": false
+            },
+            "operation": "transcription",
+            "providerOptions": {
+              "language": {
+                "description": "Input audio language in ISO-639-1 format, or 'auto' to detect it.",
+                "support": {
+                  "condition": "Required: the model does not detect the language automatically."
+                }
+              },
+              "temperature": {
+                "description": "Sampling temperature, between zero and one.",
+                "support": true
+              },
+              "transcriptMode": {
+                "description": "Verbatim transcript, or a clean one without disfluencies.",
+                "support": {
+                  "condition": "Only 'verbatim' is supported."
+                }
+              }
+            }
+          }
+        },
+        "modelIDs": [
+          "cohere-transcribe-03-2026",
+          "cohere-transcribe-arabic-07-2026"
+        ]
+      },
+      {
+        "endpoints": {
+          "transcription": {
+            "capabilities": {
+              "cleanTranscripts": true,
+              "duration": true,
+              "language": {
+                "condition": "Returned when a language code is requested. A language detected with 'auto' is not reported."
+              },
+              "languageDetection": true,
+              "segments": false,
+              "streaming": false,
+              "transcription": true,
+              "wordTimestamps": true
+            },
+            "operation": "transcription",
+            "providerOptions": {
+              "language": {
+                "description": "Input audio language in ISO-639-1 format, or 'auto' to detect it.",
+                "support": true
+              },
+              "temperature": {
+                "description": "Sampling temperature, between zero and one.",
+                "support": true
+              },
+              "transcriptMode": {
+                "description": "Verbatim transcript, or a clean one without disfluencies.",
+                "support": true
+              }
+            }
+          }
+        },
+        "modelIDs": [
+          "cohere-transcribe-2.0",
+          "cohere-transcribe-2.0-nano"
         ]
       },
       {
@@ -60,7 +209,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
               "objectGeneration": true,
               "reasoning": {
                 "maxBudget": 32768,
-                "support": "unknown"
+                "support": false
               },
               "sampling": {
                 "logprobs": false,
@@ -74,21 +223,94 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
             },
             "operation": "language",
             "providerOptions": {
+              "citationOptions": {
+                "description": "How citations are generated for documents.",
+                "support": true
+              },
+              "logprobs": {
+                "description": "Return the log probabilities of the generated tokens.",
+                "support": false
+              },
+              "priority": {
+                "description": "Request processing priority.",
+                "support": true
+              },
+              "safetyMode": {
+                "description": "Safety instruction that is inserted into the prompt.",
+                "support": {
+                  "condition": "'OFF' is not supported."
+                }
+              },
+              "strictTools": {
+                "description": "Force tool calls to follow the tool definitions strictly.",
+                "support": true
+              },
               "thinking": {
                 "description": "Enable or disable reasoning and set its token budget.",
-                "support": "unknown"
+                "support": false
               }
             }
           }
         },
         "modelIDs": [
           "command-a-03-2025",
-          "command-r",
-          "command-r-03-2024",
-          "command-r-08-2024",
-          "command-r-plus",
-          "command-r-plus-04-2024",
-          "command-r7b-12-2024"
+          "command-nightly"
+        ]
+      },
+      {
+        "endpoints": {
+          "chat": {
+            "capabilities": {
+              "inputs": {
+                "audio": false,
+                "image": true
+              },
+              "objectGeneration": true,
+              "reasoning": {
+                "maxBudget": 32768,
+                "support": true
+              },
+              "sampling": {
+                "logprobs": true,
+                "temperature": "unknown",
+                "topP": "unknown"
+              },
+              "tools": {
+                "streaming": true,
+                "usage": true
+              }
+            },
+            "operation": "language",
+            "providerOptions": {
+              "citationOptions": {
+                "description": "How citations are generated for documents.",
+                "support": true
+              },
+              "logprobs": {
+                "description": "Return the log probabilities of the generated tokens.",
+                "support": true
+              },
+              "priority": {
+                "description": "Request processing priority.",
+                "support": true
+              },
+              "safetyMode": {
+                "description": "Safety instruction that is inserted into the prompt.",
+                "support": true
+              },
+              "strictTools": {
+                "description": "Force tool calls to follow the tool definitions strictly.",
+                "support": true
+              },
+              "thinking": {
+                "description": "Enable or disable reasoning and set its token budget.",
+                "support": true
+              }
+            }
+          }
+        },
+        "modelIDs": [
+          "command-a-plus-05-2026"
         ]
       },
       {
@@ -116,6 +338,28 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
             },
             "operation": "language",
             "providerOptions": {
+              "citationOptions": {
+                "description": "How citations are generated for documents.",
+                "support": true
+              },
+              "logprobs": {
+                "description": "Return the log probabilities of the generated tokens.",
+                "support": false
+              },
+              "priority": {
+                "description": "Request processing priority.",
+                "support": true
+              },
+              "safetyMode": {
+                "description": "Safety instruction that is inserted into the prompt.",
+                "support": {
+                  "condition": "'OFF' is not supported."
+                }
+              },
+              "strictTools": {
+                "description": "Force tool calls to follow the tool definitions strictly.",
+                "support": true
+              },
               "thinking": {
                 "description": "Enable or disable reasoning and set its token budget.",
                 "support": true
@@ -133,12 +377,12 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
             "capabilities": {
               "inputs": {
                 "audio": false,
-                "image": true
+                "image": false
               },
               "objectGeneration": true,
               "reasoning": {
                 "maxBudget": 32768,
-                "support": "unknown"
+                "support": false
               },
               "sampling": {
                 "logprobs": false,
@@ -152,9 +396,89 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
             },
             "operation": "language",
             "providerOptions": {
+              "citationOptions": {
+                "description": "How citations are generated for documents.",
+                "support": true
+              },
+              "logprobs": {
+                "description": "Return the log probabilities of the generated tokens.",
+                "support": false
+              },
+              "priority": {
+                "description": "Request processing priority.",
+                "support": true
+              },
+              "safetyMode": {
+                "description": "Safety instruction that is inserted into the prompt.",
+                "support": {
+                  "condition": "'OFF' is not supported."
+                }
+              },
+              "strictTools": {
+                "description": "Force tool calls to follow the tool definitions strictly.",
+                "support": false
+              },
               "thinking": {
                 "description": "Enable or disable reasoning and set its token budget.",
-                "support": "unknown"
+                "support": false
+              }
+            }
+          }
+        },
+        "modelIDs": [
+          "command-a-translate-08-2025"
+        ]
+      },
+      {
+        "endpoints": {
+          "chat": {
+            "capabilities": {
+              "inputs": {
+                "audio": false,
+                "image": true
+              },
+              "objectGeneration": true,
+              "reasoning": {
+                "maxBudget": 32768,
+                "support": false
+              },
+              "sampling": {
+                "logprobs": true,
+                "temperature": "unknown",
+                "topP": "unknown"
+              },
+              "tools": {
+                "streaming": false,
+                "usage": false
+              }
+            },
+            "operation": "language",
+            "providerOptions": {
+              "citationOptions": {
+                "description": "How citations are generated for documents.",
+                "support": true
+              },
+              "logprobs": {
+                "description": "Return the log probabilities of the generated tokens.",
+                "support": true
+              },
+              "priority": {
+                "description": "Request processing priority.",
+                "support": true
+              },
+              "safetyMode": {
+                "description": "Safety instruction that is inserted into the prompt.",
+                "support": {
+                  "condition": "'OFF' is not supported."
+                }
+              },
+              "strictTools": {
+                "description": "Force tool calls to follow the tool definitions strictly.",
+                "support": false
+              },
+              "thinking": {
+                "description": "Enable or disable reasoning and set its token budget.",
+                "support": false
               }
             }
           }
@@ -165,44 +489,118 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
       },
       {
         "endpoints": {
-          "embedding": {
+          "chat": {
             "capabilities": {
-              "customDimensions": false,
-              "defaultDimensions": 1024,
-              "dimensions": [
-                1024
-              ],
-              "embeddingTypes": [
-                "float"
-              ],
-              "maxEmbeddingsPerCall": 96,
-              "supportsParallelCalls": true
-            },
-            "operation": "embedding",
-            "providerOptions": {
-              "embeddingType": {
-                "description": "Embedding format returned by the API.",
-                "support": {
-                  "condition": "Only embeddingType: 'float' is supported."
-                }
+              "inputs": {
+                "audio": false,
+                "image": false
               },
-              "inputType": {
-                "description": "Intended use of the input embeddings.",
-                "support": true
-              },
-              "outputDimension": {
-                "description": "Output embedding dimensions.",
+              "objectGeneration": true,
+              "reasoning": {
+                "maxBudget": 32768,
                 "support": false
               },
-              "truncate": {
-                "description": "How to truncate inputs exceeding the token limit.",
+              "sampling": {
+                "logprobs": true,
+                "temperature": "unknown",
+                "topP": "unknown"
+              },
+              "tools": {
+                "streaming": true,
+                "usage": true
+              }
+            },
+            "operation": "language",
+            "providerOptions": {
+              "citationOptions": {
+                "description": "How citations are generated for documents.",
                 "support": true
+              },
+              "logprobs": {
+                "description": "Return the log probabilities of the generated tokens.",
+                "support": true
+              },
+              "priority": {
+                "description": "Request processing priority.",
+                "support": true
+              },
+              "safetyMode": {
+                "description": "Safety instruction that is inserted into the prompt.",
+                "support": true
+              },
+              "strictTools": {
+                "description": "Force tool calls to follow the tool definitions strictly.",
+                "support": true
+              },
+              "thinking": {
+                "description": "Enable or disable reasoning and set its token budget.",
+                "support": false
               }
             }
           }
         },
         "modelIDs": [
-          "embed-english-light-v2.0"
+          "command-r-08-2024",
+          "command-r-plus-08-2024"
+        ]
+      },
+      {
+        "endpoints": {
+          "chat": {
+            "capabilities": {
+              "inputs": {
+                "audio": false,
+                "image": false
+              },
+              "objectGeneration": true,
+              "reasoning": {
+                "maxBudget": 32768,
+                "support": false
+              },
+              "sampling": {
+                "logprobs": true,
+                "temperature": "unknown",
+                "topP": "unknown"
+              },
+              "tools": {
+                "streaming": true,
+                "usage": true
+              }
+            },
+            "operation": "language",
+            "providerOptions": {
+              "citationOptions": {
+                "description": "How citations are generated for documents.",
+                "support": true
+              },
+              "logprobs": {
+                "description": "Return the log probabilities of the generated tokens.",
+                "support": true
+              },
+              "priority": {
+                "description": "Request processing priority.",
+                "support": true
+              },
+              "safetyMode": {
+                "description": "Safety instruction that is inserted into the prompt.",
+                "support": {
+                  "condition": "'OFF' is not supported."
+                }
+              },
+              "strictTools": {
+                "description": "Force tool calls to follow the tool definitions strictly.",
+                "support": true
+              },
+              "thinking": {
+                "description": "Enable or disable reasoning and set its token budget.",
+                "support": false
+              }
+            }
+          }
+        },
+        "modelIDs": [
+          "command-r7b-12-2024",
+          "command-r7b-arabic-02-2025"
         ]
       },
       {
@@ -221,11 +619,20 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "binary",
                 "ubinary"
               ],
+              "imageInput": {
+                "condition": "One image per call, without text, and with inputType: 'image'."
+              },
               "maxEmbeddingsPerCall": 96,
               "supportsParallelCalls": true
             },
             "operation": "embedding",
             "providerOptions": {
+              "content": {
+                "description": "Per-value image content for image and mixed inputs.",
+                "support": {
+                  "condition": "One image per call, without text, and with inputType: 'image'."
+                }
+              },
               "embeddingType": {
                 "description": "Embedding format returned by the API.",
                 "support": true
@@ -255,48 +662,6 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
           "embedding": {
             "capabilities": {
               "customDimensions": false,
-              "defaultDimensions": 4096,
-              "dimensions": [
-                4096
-              ],
-              "embeddingTypes": [
-                "float"
-              ],
-              "maxEmbeddingsPerCall": 96,
-              "supportsParallelCalls": true
-            },
-            "operation": "embedding",
-            "providerOptions": {
-              "embeddingType": {
-                "description": "Embedding format returned by the API.",
-                "support": {
-                  "condition": "Only embeddingType: 'float' is supported."
-                }
-              },
-              "inputType": {
-                "description": "Intended use of the input embeddings.",
-                "support": true
-              },
-              "outputDimension": {
-                "description": "Output embedding dimensions.",
-                "support": false
-              },
-              "truncate": {
-                "description": "How to truncate inputs exceeding the token limit.",
-                "support": true
-              }
-            }
-          }
-        },
-        "modelIDs": [
-          "embed-english-v2.0"
-        ]
-      },
-      {
-        "endpoints": {
-          "embedding": {
-            "capabilities": {
-              "customDimensions": false,
               "defaultDimensions": 1024,
               "dimensions": [
                 1024
@@ -308,11 +673,20 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "binary",
                 "ubinary"
               ],
+              "imageInput": {
+                "condition": "One image per call, without text, and with inputType: 'image'."
+              },
               "maxEmbeddingsPerCall": 96,
               "supportsParallelCalls": true
             },
             "operation": "embedding",
             "providerOptions": {
+              "content": {
+                "description": "Per-value image content for image and mixed inputs.",
+                "support": {
+                  "condition": "One image per call, without text, and with inputType: 'image'."
+                }
+              },
               "embeddingType": {
                 "description": "Embedding format returned by the API.",
                 "support": true
@@ -341,48 +715,6 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
         "endpoints": {
           "embedding": {
             "capabilities": {
-              "customDimensions": false,
-              "defaultDimensions": 768,
-              "dimensions": [
-                768
-              ],
-              "embeddingTypes": [
-                "float"
-              ],
-              "maxEmbeddingsPerCall": 96,
-              "supportsParallelCalls": true
-            },
-            "operation": "embedding",
-            "providerOptions": {
-              "embeddingType": {
-                "description": "Embedding format returned by the API.",
-                "support": {
-                  "condition": "Only embeddingType: 'float' is supported."
-                }
-              },
-              "inputType": {
-                "description": "Intended use of the input embeddings.",
-                "support": true
-              },
-              "outputDimension": {
-                "description": "Output embedding dimensions.",
-                "support": false
-              },
-              "truncate": {
-                "description": "How to truncate inputs exceeding the token limit.",
-                "support": true
-              }
-            }
-          }
-        },
-        "modelIDs": [
-          "embed-multilingual-v2.0"
-        ]
-      },
-      {
-        "endpoints": {
-          "embedding": {
-            "capabilities": {
               "customDimensions": true,
               "defaultDimensions": 1536,
               "dimensions": [
@@ -398,11 +730,16 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "binary",
                 "ubinary"
               ],
+              "imageInput": true,
               "maxEmbeddingsPerCall": 96,
               "supportsParallelCalls": true
             },
             "operation": "embedding",
             "providerOptions": {
+              "content": {
+                "description": "Per-value image content for image and mixed inputs.",
+                "support": true
+              },
               "embeddingType": {
                 "description": "Embedding format returned by the API.",
                 "support": true
@@ -447,11 +784,16 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "binary",
                 "ubinary"
               ],
+              "imageInput": true,
               "maxEmbeddingsPerCall": 96,
               "supportsParallelCalls": true
             },
             "operation": "embedding",
             "providerOptions": {
+              "content": {
+                "description": "Per-value image content for image and mixed inputs.",
+                "support": true
+              },
               "embeddingType": {
                 "description": "Embedding format returned by the API.",
                 "support": true
@@ -478,6 +820,118 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
       },
       {
         "endpoints": {
+          "chat": {
+            "capabilities": {
+              "inputs": {
+                "audio": false,
+                "image": false
+              },
+              "objectGeneration": false,
+              "reasoning": {
+                "maxBudget": 32768,
+                "support": true
+              },
+              "sampling": {
+                "logprobs": true,
+                "temperature": "unknown",
+                "topP": "unknown"
+              },
+              "tools": {
+                "streaming": true,
+                "usage": true
+              }
+            },
+            "operation": "language",
+            "providerOptions": {
+              "citationOptions": {
+                "description": "How citations are generated for documents.",
+                "support": false
+              },
+              "logprobs": {
+                "description": "Return the log probabilities of the generated tokens.",
+                "support": true
+              },
+              "priority": {
+                "description": "Request processing priority.",
+                "support": true
+              },
+              "safetyMode": {
+                "description": "Safety instruction that is inserted into the prompt.",
+                "support": true
+              },
+              "strictTools": {
+                "description": "Force tool calls to follow the tool definitions strictly.",
+                "support": true
+              },
+              "thinking": {
+                "description": "Enable or disable reasoning and set its token budget.",
+                "support": true
+              }
+            }
+          }
+        },
+        "modelIDs": [
+          "north-mini-code-1.0"
+        ]
+      },
+      {
+        "endpoints": {
+          "chat": {
+            "capabilities": {
+              "inputs": {
+                "audio": false,
+                "image": false
+              },
+              "objectGeneration": false,
+              "reasoning": {
+                "maxBudget": 32768,
+                "support": false
+              },
+              "sampling": {
+                "logprobs": true,
+                "temperature": "unknown",
+                "topP": "unknown"
+              },
+              "tools": {
+                "streaming": false,
+                "usage": false
+              }
+            },
+            "operation": "language",
+            "providerOptions": {
+              "citationOptions": {
+                "description": "How citations are generated for documents.",
+                "support": false
+              },
+              "logprobs": {
+                "description": "Return the log probabilities of the generated tokens.",
+                "support": true
+              },
+              "priority": {
+                "description": "Request processing priority.",
+                "support": true
+              },
+              "safetyMode": {
+                "description": "Safety instruction that is inserted into the prompt.",
+                "support": true
+              },
+              "strictTools": {
+                "description": "Force tool calls to follow the tool definitions strictly.",
+                "support": false
+              },
+              "thinking": {
+                "description": "Enable or disable reasoning and set its token budget.",
+                "support": false
+              }
+            }
+          }
+        },
+        "modelIDs": [
+          "north-small-translate-1.0"
+        ]
+      },
+      {
+        "endpoints": {
           "reranking": {
             "capabilities": {
               "documents": {
@@ -486,6 +940,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 },
                 "text": true
               },
+              "relevantSpans": false,
               "topN": true
             },
             "operation": "reranking",
@@ -497,6 +952,10 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
               "priority": {
                 "description": "Request processing priority.",
                 "support": true
+              },
+              "relevantSpans": {
+                "description": "Return the most relevant spans of each document.",
+                "support": false
               }
             }
           }
@@ -507,6 +966,102 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
           "rerank-v3.5",
           "rerank-v4.0-fast",
           "rerank-v4.0-pro"
+        ]
+      },
+      {
+        "endpoints": {
+          "reranking": {
+            "capabilities": {
+              "documents": {
+                "object": {
+                  "condition": "Objects are converted to JSON strings with a compatibility warning."
+                },
+                "text": true
+              },
+              "relevantSpans": true,
+              "topN": true
+            },
+            "operation": "reranking",
+            "providerOptions": {
+              "maxTokensPerDoc": {
+                "description": "Token limit for each document.",
+                "support": true
+              },
+              "priority": {
+                "description": "Request processing priority.",
+                "support": true
+              },
+              "relevantSpans": {
+                "description": "Return the most relevant spans of each document.",
+                "support": true
+              }
+            }
+          }
+        },
+        "modelIDs": [
+          "rerank-v5.0-fast",
+          "rerank-v5.0-pro"
+        ]
+      },
+      {
+        "endpoints": {
+          "chat": {
+            "capabilities": {
+              "inputs": {
+                "audio": false,
+                "image": false
+              },
+              "objectGeneration": false,
+              "reasoning": {
+                "maxBudget": 32768,
+                "support": false
+              },
+              "sampling": {
+                "logprobs": true,
+                "temperature": "unknown",
+                "topP": "unknown"
+              },
+              "tools": {
+                "streaming": "unknown",
+                "usage": "unknown"
+              }
+            },
+            "operation": "language",
+            "providerOptions": {
+              "citationOptions": {
+                "description": "How citations are generated for documents.",
+                "support": true
+              },
+              "logprobs": {
+                "description": "Return the log probabilities of the generated tokens.",
+                "support": true
+              },
+              "priority": {
+                "description": "Request processing priority.",
+                "support": true
+              },
+              "safetyMode": {
+                "description": "Safety instruction that is inserted into the prompt.",
+                "support": {
+                  "condition": "'OFF' is not supported."
+                }
+              },
+              "strictTools": {
+                "description": "Force tool calls to follow the tool definitions strictly.",
+                "support": false
+              },
+              "thinking": {
+                "description": "Enable or disable reasoning and set its token budget.",
+                "support": false
+              }
+            }
+          }
+        },
+        "modelIDs": [
+          "tiny-aya-earth",
+          "tiny-aya-fire",
+          "tiny-aya-global",
+          "tiny-aya-water"
         ]
       }
     ]

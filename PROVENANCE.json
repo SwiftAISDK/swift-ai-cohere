@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "package": "swift-ai-cohere",
-  "version": "1.4.0",
-  "releaseID": "weekly-upstream-20261206",
+  "version": "1.5.0",
+  "releaseID": "weekly-upstream-20261213",
   "source": {
-    "commit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
-    "baseCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+    "commit": "3952c6803df060bf4bbf729b0908717f1228a11b",
+    "baseCommit": "3952c6803df060bf4bbf729b0908717f1228a11b",
     "workingTree": false,
-    "inputsSHA256": "88a3578f186faee06c0e0a35568011f2f5dc3dace80922669b8772a51934a37a"
+    "inputsSHA256": "f7b6b85f01b82b790b836c46ecfdfcb546ac740f0ac3cef007baba4143dfd606"
   },
   "dependencies": [
     {
@@ -17,30 +17,31 @@
   ],
   "changes": [
     {
-      "id": "weekly-upstream-20261206",
-      "notes": "Expose the published model capability lookup and align the native npm request identity. Upstream evidence reviewed against @ai-sdk/cohere 4.0.91.",
-      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.6.0 to 1.9.0."
+      "id": "weekly-upstream-20261213",
+      "notes": "Add Transcribe 2, mixed embeddings, Rerank 5 spans, chat billing and token log probabilities. Reviewed against @ai-sdk/cohere 4.0.97.",
+      "compatibility": "Adds transcription and new provider options. Previously ignored chat keys such as safetyMode and priority are now validated and forwarded."
     }
   ],
   "canonicalDirectory": "Packages/swift-ai-cohere",
   "upstream": [
     {
       "name": "@ai-sdk/cohere",
-      "reviewedVersion": "4.0.91",
+      "reviewedVersion": "4.0.97",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.cohere`, `CohereLanguageModel`, `CohereEmbeddingModel`, `CohereRerankingModel`, `CohereMistralVoyageTests.swift`; 2026-12-06 delta: Docs/Archive/WeeklyUpstreamAudit20261206.json",
+      "evidence": "CohereTranscriptionTests.swift, CohereDecemberUpstreamTests.swift and existing package suites. See Packages/swift-ai-cohere/Porting/upstream-tests.json.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-9LWyN5u4IWtRvKui+KuE3pnmTuk03ydOpAOnnCFthxewRY0gzE+i4oB4/zyU4RTKB2JQ8p2QDKubSeOB+aTeJw==",
-      "sourceRef": "npm:@ai-sdk/cohere@4.0.91",
-      "testRef": "e09573d2b8cf418dc03fe5f2a70ee4278ab2a864",
+      "archiveIntegrity": "sha512-8iTd1/Ubsr6AKTgdEvsCHgDjKvkfvnrZLKavxhntKRbPdXyLbLMrwIh2Sp2uMUCnpdZLmKQ3y1AvJmHTYYohkQ==",
+      "sourceRef": "npm:@ai-sdk/cohere@4.0.97",
+      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "EmbeddingModelV4",
         "LanguageModelV4",
         "ProviderV4",
-        "RerankingModelV4"
+        "RerankingModelV4",
+        "TranscriptionModelV4"
       ],
-      "contractReview": "Reviewed the published archive and the matching-release behavior delta. The referenced audit records current translations and retained historical coverage limits."
+      "contractReview": "Cohere chat options, billing, reasoning and log probabilities, image embeddings, Rerank 5 spans and Transcribe reviewed against the versioned archive. Earlier gaps remain."
     }
   ],
   "note": "Independent port. Imported test refs and contract review gaps retain their original status; export is not new upstream parity proof.",
@@ -54,44 +55,64 @@
       "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
     },
     {
+      "canonicalPath": "Packages/swift-ai-cohere/NOTICE",
+      "sha256": "2590a5b45cfb822ccbdbc566c89084a21ddafcc52ca0c614d4b2222adb9e682f"
+    },
+    {
       "canonicalPath": "Packages/swift-ai-cohere/Package.swift",
-      "sha256": "26924aea43947e644bdc7653064ea32289e070ffd78f2435ff20f63e92229539"
+      "sha256": "36b665cec79e0e1c92280de7fc9b66cdf9d9b721dd83fb2e562c610928cb186d"
     },
     {
       "canonicalPath": "Packages/swift-ai-cohere/Porting/map.json",
-      "sha256": "dde8357bcf73eacd04a2a4662c8f392911c4968daf95263a0e944e47323cb68b"
+      "sha256": "e1131d16be305062f97436337dbf38b7ff47057c41bbe72c07d5025b9ec61077"
     },
     {
       "canonicalPath": "Packages/swift-ai-cohere/README.md",
-      "sha256": "6a7c98a6f92e45cf9b3ae0475a8ed2bc6ccf50641e75776c0ee7c806feb82760"
+      "sha256": "69141dbe061d839ceefffb8a49f770518556229ee204a69f7a723abe66615561"
     },
     {
       "canonicalPath": "Packages/swift-ai-cohere/Sources/SwiftAICohere/CohereEmbeddingRerankingModels.swift",
-      "sha256": "79923f434ef365f8721e1da53340cc81064c0e78e7d740add36e0a450eefbe22"
+      "sha256": "557a876ffd9be7139a4ac593f7294c5ca11b71f7ddb7df7400d453fa5f885b6f"
     },
     {
       "canonicalPath": "Packages/swift-ai-cohere/Sources/SwiftAICohere/CohereLanguageModel.swift",
-      "sha256": "482d0a3b377cc5b3293e576430e6bd97937720fbdbacbef3d49afb96885ef28f"
+      "sha256": "6f4f363ce14bd2ab62fa144dbddc981d0247b700e08a18d04b5aeac6e46614d4"
     },
     {
       "canonicalPath": "Packages/swift-ai-cohere/Sources/SwiftAICohere/CohereProvider.swift",
-      "sha256": "dc243f662dc496a63121bf3ff0b9c37eb470ed65f0b2754e24577b0ffdc337a9"
+      "sha256": "8716dc0f8c1375cb68039c76275d2b07a07640b191027f57d03f9a686532657c"
+    },
+    {
+      "canonicalPath": "Packages/swift-ai-cohere/Sources/SwiftAICohere/CohereTranscriptionModel.swift",
+      "sha256": "c8851d5b013f010ff2f31e6b5d38433b1812a92133e9657247043d6c79058ce9"
     },
     {
       "canonicalPath": "Packages/swift-ai-cohere/Sources/SwiftAICohere/PublishedModelCapabilities.swift",
-      "sha256": "6f29feec81266ee658a78f7a6b616edfe3f57a97311b9cc2a24d4edcb76928be"
+      "sha256": "d87c5ad1e44a79f38efdf6e7f7c44108cff6ab2215646224a78f24b877e267db"
+    },
+    {
+      "canonicalPath": "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/CohereChatSnapshotTests.swift",
+      "sha256": "fb5a48b3372861e36c089eef7553476e0ce29ece00f7e7e6a007ea9b63703fdb"
+    },
+    {
+      "canonicalPath": "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/CohereDecemberUpstreamTests.swift",
+      "sha256": "24eadcafee66fbdacb035a6e4fd528960e4bdfb2060a2a572020455967f427a4"
     },
     {
       "canonicalPath": "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/CohereProviderOptionSchemaTests.swift",
-      "sha256": "a70844a0cf412125fcbe2596b66b92d751b712be5b0334ea227782d5ecd7f9a3"
+      "sha256": "b6e4920e6584e8cf2c268e92228926234f1013ee9393ccb3da96370d39b65563"
     },
     {
       "canonicalPath": "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/CohereStreamingAndOptionsTests.swift",
-      "sha256": "ff29daa13d361acf38e8212de3acff00cea07587300a9d8e07fcb785b4a7eb96"
+      "sha256": "9ef78648fe5155264f84d49e7087c54623c0de4dfcb7339d61a70f3a47e4f728"
     },
     {
       "canonicalPath": "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/CohereTests.swift",
-      "sha256": "a5f00fe6f9767ad07583efeb1f440b132d2456bc7c4756bbe7cddc9dfc80282c"
+      "sha256": "2ab7b20a21e6b10621bbef7e1754b279bcbe812a2954d8acd884803065f80ec5"
+    },
+    {
+      "canonicalPath": "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/CohereTranscriptionTests.swift",
+      "sha256": "b352293a9d00134d5624e4691a657ae7124beb58e354e319a42317eed944178f"
     },
     {
       "canonicalPath": "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/CohereUpstreamParityTests.swift",
@@ -100,6 +121,86 @@
     {
       "canonicalPath": "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/FixtureDownloadTransport.swift",
       "sha256": "a58672c1da9075357fbe1e9e3a9a28a858faa04d5e01b700db0991852304bbe7"
+    },
+    {
+      "canonicalPath": "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-citations.json",
+      "sha256": "275c5304b9646cabb7b7336b30442fbf55c7e365d1093162cafcecf8db1a0663"
+    },
+    {
+      "canonicalPath": "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-embedding-image-v3.json",
+      "sha256": "a0e4e48ef963553fa7f29744c76c888af2f5858c3c3eec50793390cbdc300eb0"
+    },
+    {
+      "canonicalPath": "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-embedding-image.json",
+      "sha256": "891663839f37e43779c853c02ba2d871dead55d81c6091d3a9b245ec7abd0fb0"
+    },
+    {
+      "canonicalPath": "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-empty-tool-call.chunks.txt",
+      "sha256": "9bac6bb609b480f24946aedbfca1ce7cc6376b43ee7f32f86c6f391a1c08b747"
+    },
+    {
+      "canonicalPath": "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-logprobs-reasoning.chunks.txt",
+      "sha256": "94c0be8c5877c499ff9f2139b43e5ae9bbc688934dd1d18ba71cda77ee2f7599"
+    },
+    {
+      "canonicalPath": "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-logprobs.chunks.txt",
+      "sha256": "1d121ff2054d79daa54b858187457a841aab8cd1cc33f83af5de54e563c23db1"
+    },
+    {
+      "canonicalPath": "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-logprobs.json",
+      "sha256": "39027cfa24209322b1fe8c83207de32313f6851e29910db8f93d4a8e0a108627"
+    },
+    {
+      "canonicalPath": "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-reasoning.chunks.txt",
+      "sha256": "35ed3f27c2a968d67b969c8461a377256bf27802dd066aea4eca2eb058ce9b8c"
+    },
+    {
+      "canonicalPath": "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-reasoning.json",
+      "sha256": "2100fe4e4b71453cd124f035c310fca51ce2fe1f1d9e870980b9c3fa1834bfdb"
+    },
+    {
+      "canonicalPath": "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-reranking-relevant-spans.1.json",
+      "sha256": "43501acacadb587c38a4cc3eb2317dd7dd95c764af26ed8afeab04a5b885d570"
+    },
+    {
+      "canonicalPath": "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-reranking.1.json",
+      "sha256": "b70235dc3bb752a700751210ce4c0400f133ba67b58cd8004781f90e78743580"
+    },
+    {
+      "canonicalPath": "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-snapshot-expectations.json",
+      "sha256": "4e57948c0de673467badf6fe7b3e068f178fdf34ea1e35259468f42efd092679"
+    },
+    {
+      "canonicalPath": "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-text.chunks.txt",
+      "sha256": "4d95ce42b62369c8e268edd20a09bd2990d9bed9c3e73ded96115508da9ef6ea"
+    },
+    {
+      "canonicalPath": "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-text.json",
+      "sha256": "47d250b60e363e9064f776903bdfafb42734d756af27a9cccdaa0be7afb3f53d"
+    },
+    {
+      "canonicalPath": "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-tool-call.chunks.txt",
+      "sha256": "c39c11db8a2569f35a19b6729322f993ab2d405c4e6befe0bdbfdfcee18bfff4"
+    },
+    {
+      "canonicalPath": "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-tool-call.json",
+      "sha256": "2e92c2eaec2de546717d82318d0f02c99300aef179d970367f4d85b6aa49e504"
+    },
+    {
+      "canonicalPath": "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-transcription-language.json",
+      "sha256": "7611548a4e506616239ab4b2ba24f1e7d320e5e367c4e491fcf71b152fba9bd8"
+    },
+    {
+      "canonicalPath": "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-transcription-verbose.json",
+      "sha256": "8d1200b50d7079fbecb69e9c455d9e12e193e9e5fa8bc8dcc5bc3d66fe5dd470"
+    },
+    {
+      "canonicalPath": "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-transcription-word-timestamps.json",
+      "sha256": "8e7844190ca6e5ae7f9aecfdebf37c2881e5fca389a433ca0a799e25663595d2"
+    },
+    {
+      "canonicalPath": "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-transcription.json",
+      "sha256": "95661199cbc35ca6a64314596f13b84b5f6a87136bc54604b16ba432576e7346"
     },
     {
       "canonicalPath": "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/TestSupport.swift",

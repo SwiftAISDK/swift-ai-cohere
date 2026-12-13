@@ -64,7 +64,7 @@ import SwiftAI
 
     let request = try #require(await transport.requests().first)
     #expect(request.headers["authorization"] == "Bearer cohere-key")
-    #expect(request.headers["user-agent"] == "custom-client/1.0 ai-sdk-cohere/4.0.91")
+    #expect(request.headers["user-agent"] == "custom-client/1.0 ai-sdk-cohere/4.0.97")
 }
 
 @Test func cohereLanguageMapsTopLevelReasoningLikeUpstreamV4() async throws {
@@ -261,6 +261,7 @@ import SwiftAI
     #expect(body["tools"]?[0]?["function"]?["parameters"]?["properties"]?["value"]?["type"]?.stringValue == "string")
     #expect(body["tool_choice"]?.stringValue == "REQUIRED")
     #expect(body["safetyMode"] == nil)
+    #expect(body["safety_mode"] == "STRICT")
     #expect(body["cohere"] == nil)
     #expect(body["responseFormat"] == nil)
     #expect(body["toolChoice"] == nil)

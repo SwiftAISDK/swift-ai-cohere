@@ -10,12 +10,15 @@
       ],
       "tests": [
         "packages/cohere/src/cohere-chat-language-model.test.ts",
+        "packages/cohere/src/cohere-chat-provider-metadata.test.ts",
         "packages/cohere/src/cohere-citations.test.ts",
         "packages/cohere/src/cohere-embedding-model.test.ts",
+        "packages/cohere/src/cohere-model-capabilities.test.ts",
         "packages/cohere/src/cohere-prepare-tools.test.ts",
         "packages/cohere/src/convert-to-cohere-chat-prompt.test.ts",
         "packages/cohere/src/lazy-schemas.test.ts",
-        "packages/cohere/src/reranking/cohere-reranking-model.test.ts"
+        "packages/cohere/src/reranking/cohere-reranking-model.test.ts",
+        "packages/cohere/src/transcription/cohere-transcription-model.test.ts"
       ]
     }
   ],
@@ -24,12 +27,16 @@
       "Packages/swift-ai-cohere/Sources/SwiftAICohere/CohereEmbeddingRerankingModels.swift",
       "Packages/swift-ai-cohere/Sources/SwiftAICohere/CohereLanguageModel.swift",
       "Packages/swift-ai-cohere/Sources/SwiftAICohere/CohereProvider.swift",
+      "Packages/swift-ai-cohere/Sources/SwiftAICohere/CohereTranscriptionModel.swift",
       "Packages/swift-ai-cohere/Sources/SwiftAICohere/PublishedModelCapabilities.swift"
     ],
     "tests": [
+      "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/CohereChatSnapshotTests.swift",
+      "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/CohereDecemberUpstreamTests.swift",
       "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/CohereProviderOptionSchemaTests.swift",
       "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/CohereStreamingAndOptionsTests.swift",
       "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/CohereTests.swift",
+      "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/CohereTranscriptionTests.swift",
       "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/CohereUpstreamParityTests.swift",
       "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/FixtureDownloadTransport.swift",
       "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/TestSupport.swift",
@@ -37,7 +44,28 @@
       "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Weekly20261101CredentialsTests.swift",
       "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Weekly20261108CitationTests.swift"
     ],
-    "resources": []
+    "resources": [
+      "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-citations.json",
+      "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-embedding-image-v3.json",
+      "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-embedding-image.json",
+      "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-empty-tool-call.chunks.txt",
+      "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-logprobs-reasoning.chunks.txt",
+      "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-logprobs.chunks.txt",
+      "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-logprobs.json",
+      "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-reasoning.chunks.txt",
+      "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-reasoning.json",
+      "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-reranking-relevant-spans.1.json",
+      "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-reranking.1.json",
+      "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-snapshot-expectations.json",
+      "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-text.chunks.txt",
+      "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-text.json",
+      "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-tool-call.chunks.txt",
+      "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-tool-call.json",
+      "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-transcription-language.json",
+      "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-transcription-verbose.json",
+      "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-transcription-word-timestamps.json",
+      "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-transcription.json"
+    ]
   },
   "differences": [
     {

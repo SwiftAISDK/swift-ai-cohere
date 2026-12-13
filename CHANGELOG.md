@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.4.0
+## 1.5.0
 
-- Expose the published model capability lookup and align the native npm request identity. Upstream evidence reviewed against @ai-sdk/cohere 4.0.91.
-  Compatibility: Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.6.0 to 1.9.0.
+- Add Transcribe 2, mixed embeddings, Rerank 5 spans, chat billing and token log probabilities. Reviewed against @ai-sdk/cohere 4.0.97.
+  Compatibility: Adds transcription and new provider options. Previously ignored chat keys such as safetyMode and priority are now validated and forwarded.

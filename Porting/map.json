@@ -10,12 +10,15 @@
       ],
       "tests": [
         "packages/cohere/src/cohere-chat-language-model.test.ts",
+        "packages/cohere/src/cohere-chat-provider-metadata.test.ts",
         "packages/cohere/src/cohere-citations.test.ts",
         "packages/cohere/src/cohere-embedding-model.test.ts",
+        "packages/cohere/src/cohere-model-capabilities.test.ts",
         "packages/cohere/src/cohere-prepare-tools.test.ts",
         "packages/cohere/src/convert-to-cohere-chat-prompt.test.ts",
         "packages/cohere/src/lazy-schemas.test.ts",
-        "packages/cohere/src/reranking/cohere-reranking-model.test.ts"
+        "packages/cohere/src/reranking/cohere-reranking-model.test.ts",
+        "packages/cohere/src/transcription/cohere-transcription-model.test.ts"
       ]
     }
   ],
@@ -24,12 +27,16 @@
       "Sources/SwiftAICohere/CohereEmbeddingRerankingModels.swift",
       "Sources/SwiftAICohere/CohereLanguageModel.swift",
       "Sources/SwiftAICohere/CohereProvider.swift",
+      "Sources/SwiftAICohere/CohereTranscriptionModel.swift",
       "Sources/SwiftAICohere/PublishedModelCapabilities.swift"
     ],
     "tests": [
+      "Tests/SwiftAICohereTests/CohereChatSnapshotTests.swift",
+      "Tests/SwiftAICohereTests/CohereDecemberUpstreamTests.swift",
       "Tests/SwiftAICohereTests/CohereProviderOptionSchemaTests.swift",
       "Tests/SwiftAICohereTests/CohereStreamingAndOptionsTests.swift",
       "Tests/SwiftAICohereTests/CohereTests.swift",
+      "Tests/SwiftAICohereTests/CohereTranscriptionTests.swift",
       "Tests/SwiftAICohereTests/CohereUpstreamParityTests.swift",
       "Tests/SwiftAICohereTests/FixtureDownloadTransport.swift",
       "Tests/SwiftAICohereTests/TestSupport.swift",
@@ -37,7 +44,28 @@
       "Tests/SwiftAICohereTests/Weekly20261101CredentialsTests.swift",
       "Tests/SwiftAICohereTests/Weekly20261108CitationTests.swift"
     ],
-    "resources": []
+    "resources": [
+      "Tests/SwiftAICohereTests/Fixtures/cohere-citations.json",
+      "Tests/SwiftAICohereTests/Fixtures/cohere-embedding-image-v3.json",
+      "Tests/SwiftAICohereTests/Fixtures/cohere-embedding-image.json",
+      "Tests/SwiftAICohereTests/Fixtures/cohere-empty-tool-call.chunks.txt",
+      "Tests/SwiftAICohereTests/Fixtures/cohere-logprobs-reasoning.chunks.txt",
+      "Tests/SwiftAICohereTests/Fixtures/cohere-logprobs.chunks.txt",
+      "Tests/SwiftAICohereTests/Fixtures/cohere-logprobs.json",
+      "Tests/SwiftAICohereTests/Fixtures/cohere-reasoning.chunks.txt",
+      "Tests/SwiftAICohereTests/Fixtures/cohere-reasoning.json",
+      "Tests/SwiftAICohereTests/Fixtures/cohere-reranking-relevant-spans.1.json",
+      "Tests/SwiftAICohereTests/Fixtures/cohere-reranking.1.json",
+      "Tests/SwiftAICohereTests/Fixtures/cohere-snapshot-expectations.json",
+      "Tests/SwiftAICohereTests/Fixtures/cohere-text.chunks.txt",
+      "Tests/SwiftAICohereTests/Fixtures/cohere-text.json",
+      "Tests/SwiftAICohereTests/Fixtures/cohere-tool-call.chunks.txt",
+      "Tests/SwiftAICohereTests/Fixtures/cohere-tool-call.json",
+      "Tests/SwiftAICohereTests/Fixtures/cohere-transcription-language.json",
+      "Tests/SwiftAICohereTests/Fixtures/cohere-transcription-verbose.json",
+      "Tests/SwiftAICohereTests/Fixtures/cohere-transcription-word-timestamps.json",
+      "Tests/SwiftAICohereTests/Fixtures/cohere-transcription.json"
+    ]
   },
   "differences": [
     {

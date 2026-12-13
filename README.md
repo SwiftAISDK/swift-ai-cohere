@@ -1,5 +1,5 @@
 <!-- Generated distribution; edit the canonical repository. -->
-# swift-ai-cohere 1.4.0
+# swift-ai-cohere 1.5.0
 
 Independent Swift-native port of Vercel AI SDK. Source and upstream dispositions are in PROVENANCE.json and Porting/.
 
@@ -8,7 +8,7 @@ Independent Swift-native port of Vercel AI SDK. Source and upstream dispositions
 Add this package to your SwiftPM dependencies:
 
 ```swift
-.package(url: "https://github.com/SwiftAISDK/swift-ai-cohere.git", from: "1.4.0")
+.package(url: "https://github.com/SwiftAISDK/swift-ai-cohere.git", from: "1.5.0")
 ```
 
 Products: `SwiftAICohere`.
@@ -18,7 +18,7 @@ Contribute and report issues in the canonical SwiftAISDK repository.
 
 # Cohere for Swift
 
-`SwiftAICohere` adds Cohere to [SwiftAISDK](https://github.com/SwiftAISDK/SwiftAISDK), an independent Swift port of the Vercel AI SDK. It ports `@ai-sdk/cohere` and supports text generation, embeddings and reranking.
+`SwiftAICohere` adds Cohere to [SwiftAISDK](https://github.com/SwiftAISDK/SwiftAISDK), an independent Swift port of the Vercel AI SDK. It ports `@ai-sdk/cohere` and supports text generation, mixed text and image embeddings, reranking and batch transcription.
 
 Provider guide with models, options, streaming and errors:
 

@@ -21,7 +21,7 @@ public struct CohereProviderSettings: Sendable {
 
 public final class CohereProvider: AIProvider, Sendable {
     public let providerID = "cohere"
-    public let supportedCapabilities: Set<ModelCapability> = [.language, .embedding, .reranking]
+    public let supportedCapabilities: Set<ModelCapability> = [.language, .embedding, .reranking, .transcription]
     private let http: AIProviderHTTPClient
 
     public init(configuration: CohereProviderSettings = .init()) throws {
@@ -38,7 +38,7 @@ public final class CohereProvider: AIProvider, Sendable {
         }
         var headers = normalizeHeaders(configuration.headers)
         headers["authorization"] = headers["authorization"] ?? "Bearer \(key)"
-        headers = withUserAgentSuffix(headers, "ai-sdk-cohere/4.0.91")
+        headers = withUserAgentSuffix(headers, "ai-sdk-cohere/4.0.97")
         let baseURL = withoutTrailingSlash(configuration.baseURL ?? "https://api.cohere.com/v2")
         http = AIProviderHTTPClient(providerID: "cohere", headers: headers, transport: configuration.transport,
             url: { _, path in try providerURL("\(baseURL)\(path)", queryParams: configuration.queryParams) })
@@ -57,7 +57,7 @@ public final class CohereProvider: AIProvider, Sendable {
     }
 
     public func transcriptionModel(_ modelID: String) throws -> any TranscriptionModel {
-        throw AIError.unsupportedModel(provider: providerID, capability: .transcription, modelID: modelID)
+        CohereTranscriptionModel(modelID: modelID, http: http)
     }
 
     public func speechModel(_ modelID: String) throws -> any SpeechModel {
