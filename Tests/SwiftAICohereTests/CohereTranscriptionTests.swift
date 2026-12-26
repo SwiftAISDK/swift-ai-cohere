@@ -30,7 +30,7 @@ private func transcribe(
     #expect(request.url.absoluteString == "https://api.cohere.com/v2/audio/transcriptions")
     #expect(request.method == "POST")
     #expect(request.headers["authorization"] == "Bearer test-api-key")
-    #expect(request.headers["user-agent"]?.contains("ai-sdk-cohere/4.0.97") == true)
+    #expect(request.headers["user-agent"]?.contains("ai-sdk-cohere/4.0.104") == true)
     #expect(request.headers["content-type"]?.hasPrefix("multipart/form-data; ") == true)
     let fields = Dictionary(uniqueKeysWithValues: request.headers.map { ($0.key.lowercased(), $0.value) })
     #expect(fields["custom-provider-header"] == "provider-header-value")

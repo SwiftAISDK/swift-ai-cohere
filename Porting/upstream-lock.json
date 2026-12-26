@@ -3,13 +3,13 @@
   "packages": [
     {
       "name": "@ai-sdk/cohere",
-      "reviewedVersion": "4.0.97",
+      "reviewedVersion": "4.0.104",
       "ledgerKind": "provider",
-      "evidence": "CohereTranscriptionTests.swift, CohereDecemberUpstreamTests.swift and existing package suites. See Packages/swift-ai-cohere/Porting/upstream-tests.json.",
+      "evidence": "Packages/swift-ai-cohere/Porting/map.json and the package test suite. Matching-release comparison for 4.0.97 to 4.0.104.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-8iTd1/Ubsr6AKTgdEvsCHgDjKvkfvnrZLKavxhntKRbPdXyLbLMrwIh2Sp2uMUCnpdZLmKQ3y1AvJmHTYYohkQ==",
-      "sourceRef": "npm:@ai-sdk/cohere@4.0.97",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-UV5CwR//YOVM1nO60R/AdERslM6f2NGNu7WobEtJh/Td45mGohuEtIG5Pd//O2nfBDsnXGAhdh8t6g/nQlUFGw==",
+      "sourceRef": "npm:@ai-sdk/cohere@4.0.104",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "EmbeddingModelV4",
@@ -18,7 +18,7 @@
         "RerankingModelV4",
         "TranscriptionModelV4"
       ],
-      "contractReview": "Cohere chat options, billing, reasoning and log probabilities, image embeddings, Rerank 5 spans and Transcribe reviewed against the versioned archive. Earlier gaps remain."
+      "contractReview": "Update the request identity. The release changes provider option inference in TypeScript. The native options and the published model entries have the same runtime contract."
     }
   ]
 }

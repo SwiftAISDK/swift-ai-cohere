@@ -1,38 +1,38 @@
 {
   "schemaVersion": 1,
   "package": "swift-ai-cohere",
-  "version": "1.5.0",
-  "releaseID": "weekly-upstream-20261213",
+  "version": "1.5.1",
+  "releaseID": "weekly-upstream-20261226",
   "source": {
-    "commit": "3952c6803df060bf4bbf729b0908717f1228a11b",
-    "baseCommit": "3952c6803df060bf4bbf729b0908717f1228a11b",
+    "commit": "de4bb67254b318779294899983b4e5a98763f260",
+    "baseCommit": "de4bb67254b318779294899983b4e5a98763f260",
     "workingTree": false,
-    "inputsSHA256": "f7b6b85f01b82b790b836c46ecfdfcb546ac740f0ac3cef007baba4143dfd606"
+    "inputsSHA256": "424cac97e85355c293be45c1bcdd3ef6a08b370de9a384694957c29e7a03ae53"
   },
   "dependencies": [
     {
       "package": "swift-ai-core",
-      "from": "1.9.0"
+      "from": "2.0.0"
     }
   ],
   "changes": [
     {
-      "id": "weekly-upstream-20261213",
-      "notes": "Add Transcribe 2, mixed embeddings, Rerank 5 spans, chat billing and token log probabilities. Reviewed against @ai-sdk/cohere 4.0.97.",
-      "compatibility": "Adds transcription and new provider options. Previously ignored chat keys such as safetyMode and priority are now validated and forwarded."
+      "id": "weekly-upstream-20261226",
+      "notes": "Refresh @ai-sdk/cohere request identification.",
+      "compatibility": "Retain the existing Swift model interfaces. Requires SwiftAI core 2.0.0."
     }
   ],
   "canonicalDirectory": "Packages/swift-ai-cohere",
   "upstream": [
     {
       "name": "@ai-sdk/cohere",
-      "reviewedVersion": "4.0.97",
+      "reviewedVersion": "4.0.104",
       "ledgerKind": "provider",
-      "evidence": "CohereTranscriptionTests.swift, CohereDecemberUpstreamTests.swift and existing package suites. See Packages/swift-ai-cohere/Porting/upstream-tests.json.",
+      "evidence": "Packages/swift-ai-cohere/Porting/map.json and the package test suite. Matching-release comparison for 4.0.97 to 4.0.104.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-8iTd1/Ubsr6AKTgdEvsCHgDjKvkfvnrZLKavxhntKRbPdXyLbLMrwIh2Sp2uMUCnpdZLmKQ3y1AvJmHTYYohkQ==",
-      "sourceRef": "npm:@ai-sdk/cohere@4.0.97",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-UV5CwR//YOVM1nO60R/AdERslM6f2NGNu7WobEtJh/Td45mGohuEtIG5Pd//O2nfBDsnXGAhdh8t6g/nQlUFGw==",
+      "sourceRef": "npm:@ai-sdk/cohere@4.0.104",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "EmbeddingModelV4",
@@ -41,7 +41,7 @@
         "RerankingModelV4",
         "TranscriptionModelV4"
       ],
-      "contractReview": "Cohere chat options, billing, reasoning and log probabilities, image embeddings, Rerank 5 spans and Transcribe reviewed against the versioned archive. Earlier gaps remain."
+      "contractReview": "Update the request identity. The release changes provider option inference in TypeScript. The native options and the published model entries have the same runtime contract."
     }
   ],
   "note": "Independent port. Imported test refs and contract review gaps retain their original status; export is not new upstream parity proof.",
@@ -80,7 +80,7 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-cohere/Sources/SwiftAICohere/CohereProvider.swift",
-      "sha256": "8716dc0f8c1375cb68039c76275d2b07a07640b191027f57d03f9a686532657c"
+      "sha256": "1fadbeab1bafc825437546de887644cf81985c91c9996675af18773515b73247"
     },
     {
       "canonicalPath": "Packages/swift-ai-cohere/Sources/SwiftAICohere/CohereTranscriptionModel.swift",
@@ -108,11 +108,11 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/CohereTests.swift",
-      "sha256": "2ab7b20a21e6b10621bbef7e1754b279bcbe812a2954d8acd884803065f80ec5"
+      "sha256": "d977dd6f55a4e76647d7d572d94206b65338a0bd8733a31c02b52585cd6c6577"
     },
     {
       "canonicalPath": "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/CohereTranscriptionTests.swift",
-      "sha256": "b352293a9d00134d5624e4691a657ae7124beb58e354e319a42317eed944178f"
+      "sha256": "dfd0fe88fd79551854fa6be9f6abbac1fa724385248ce2fcd13bf89d73b0e2d2"
     },
     {
       "canonicalPath": "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/CohereUpstreamParityTests.swift",
